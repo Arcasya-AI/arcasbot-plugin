@@ -1,12 +1,12 @@
 # Arcas Bot
 
-Connect Cursor, Grok, Claude, and ChatGPT to **Arcas Bot** by ArcasyaAI. One hosted MCP server opens your Intelligence Matrix, runs agents, keeps long-term memory, researches a question, and acts on approvals in the workspace you connect.
+Connect Cursor, Grok, Claude, and ChatGPT to **Arcas Bot** by ArcasyaAI. One hosted MCP server opens your Intelligence Matrix, runs agents, keeps long-term memory, researches a question, and lets you review approvals in the workspace you connect.
 
 ```text
 https://secure.arcasya.ai/api/mcp/mcp
 ```
 
-Product, privacy, and docs: [arcasya.ai](https://arcasya.ai)
+Product: [arcas.bot](https://arcas.bot) · App: [app.arcas.bot](https://app.arcas.bot) · Company & privacy: [arcasya.ai](https://arcasya.ai)
 
 This repository is the installable connector: plugin manifests, skills, and `mcp.json` for that hosted server. There is no local MCP process to run. Do not commit API keys, OAuth client secrets, or customer data.
 
@@ -16,8 +16,8 @@ This repository is the installable connector: plugin manifests, skills, and `mcp
 
 Submit this repository at the [unified plugin submission page](https://grok.com/marketplace/submit-a-plugin). That listing covers Grok Bot, Cursor, and Grok. Publisher terms: [cursor.com/marketplace-publisher-terms](https://cursor.com/marketplace-publisher-terms).
 
-1. Install **Arcas Bot** from the marketplace, or load this repo locally from `~/.cursor/plugins/local/arcasyaai` ([Cursor plugin docs](https://cursor.com/docs/plugins.md#test-plugins-locally)).
-2. Connect with the **OAuth card** when the host prompts. That is the one-click path.
+1. Install **Arcas Bot** from the marketplace, or load this repo locally from `~/.cursor/plugins/local/arcasbot-plugin` ([Cursor plugin docs](https://cursor.com/docs/plugins.md#test-plugins-locally)).
+2. Connect with the **OAuth card** when the host prompts.
 3. Type `@` to attach the connector and `/` to run a skill. The skill that hands work to Arcas Bot is `run-launchpad`.
 
 Local load and the install deeplink: [docs/CURSOR.md](docs/CURSOR.md). Grok notes: [docs/GROK-BOT.md](docs/GROK-BOT.md).
@@ -82,7 +82,7 @@ After connecting, ask:
 2. "Search my matrix for <topic>, open the top node, and show what it links to."
 3. "List my agents" and "Show pending approvals."
 
-Every call stays inside the org you connected.
+Every call stays inside the org you connected. OAuth clients can read and reject approvals; a person approves in Arcas Bot.
 
 ## Authentication
 
@@ -160,7 +160,7 @@ Send the key as `Authorization: Bearer <key>`.
 ## Layout
 
 ```text
-arcasyaai-plugin/
+arcasbot-plugin/
 ├── .cursor-plugin/plugin.json   # Cursor plugin (logo, marketplace fields). OAuth only.
 ├── .grok-plugin/plugin.json     # Grok catalog helper
 ├── plugin.json                  # Agent Plugins portable manifest

@@ -1,6 +1,6 @@
 ---
 name: run-launchpad
-description: Hand work to Arcas Bot when the user wants chat, an agent run, agent setup, research, memory, the Intelligence Matrix, contacts, or CRM and social. Use when the work should run in Arcas Bot and come back as a tool result.
+description: Hand work to Arcas Bot when the user wants chat, an agent run, agent setup, research, memory, the Intelligence Matrix, contacts, or read-only CRM and social. Use when the work should run in Arcas Bot and come back as a tool result.
 ---
 
 # Run Arcas Bot

@@ -4,7 +4,7 @@ Dated 2026-12-08.
 
 ## Local load
 
-Copy this repo to `~/.cursor/plugins/local/arcasyaai` and reload Cursor. The server name Cursor shows is `plugin-arcasyaai-arcasyaai`.
+Copy this repo to `~/.cursor/plugins/local/arcasbot-plugin` and reload Cursor. The server name Cursor shows is `plugin-arcasyaai-arcasyaai`.
 
 ## Deeplink
 
