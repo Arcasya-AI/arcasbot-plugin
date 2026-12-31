@@ -1,11 +1,11 @@
 ---
 name: run-launchpad
-description: Hand a Launchpad job to Arcasya when the user wants chat, an agent run, agent setup, research, memory, the Intelligence Matrix, contacts, or read-only CRM and social. Use when the work should run in Launchpad and come back as a tool result.
+description: Hand work to Arcas Bot when the user wants chat, an agent run, agent setup, research, memory, the Intelligence Matrix, contacts, or CRM and social. Use when the work should run in Arcas Bot and come back as a tool result.
 ---
 
-# Run Launchpad
+# Run Arcas Bot
 
-Use this when the user wants Arcasya to do the work and return a tool result. Attach the Arcasya connector with `@` first.
+Use this when the user wants Arcas Bot to do the work and return a tool result. Attach the Arcas Bot connector with `@` first.
 
 Teach only the default public grant. These tools are present when the client omitted `scope`:
 

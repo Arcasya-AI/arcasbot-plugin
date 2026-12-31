@@ -1,6 +1,6 @@
-# ArcasyaAI MCP
+# Arcas Bot
 
-Connect Cursor, Grok, Claude, and ChatGPT to **ArcasyaAI**. One hosted MCP server runs your agents, keeps long-term memory, researches a question, and reads the workspace you connect.
+Connect Cursor, Grok, Claude, and ChatGPT to **Arcas Bot** by ArcasyaAI. One hosted MCP server opens your Intelligence Matrix, runs agents, keeps long-term memory, researches a question, and acts on approvals in the workspace you connect.
 
 ```text
 https://secure.arcasya.ai/api/mcp/mcp
@@ -16,15 +16,17 @@ This repository is the installable connector: plugin manifests, skills, and `mcp
 
 Submit this repository at the [unified plugin submission page](https://grok.com/marketplace/submit-a-plugin). That listing covers Grok Bot, Cursor, and Grok. Publisher terms: [cursor.com/marketplace-publisher-terms](https://cursor.com/marketplace-publisher-terms).
 
-1. Install **ArcasyaAI** from the marketplace, or load this repo locally from `~/.cursor/plugins/local/arcasyaai` ([Cursor plugin docs](https://cursor.com/docs/plugins.md#test-plugins-locally)).
+1. Install **Arcas Bot** from the marketplace, or load this repo locally from `~/.cursor/plugins/local/arcasyaai` ([Cursor plugin docs](https://cursor.com/docs/plugins.md#test-plugins-locally)).
 2. Connect with the **OAuth card** when the host prompts. That is the one-click path.
-3. Type `@` to attach the connector and `/` to run a skill. The skill that hands work to Launchpad is `run-launchpad`.
+3. Type `@` to attach the connector and `/` to run a skill. The skill that hands work to Arcas Bot is `run-launchpad`.
 
 Local load and the install deeplink: [docs/CURSOR.md](docs/CURSOR.md). Grok notes: [docs/GROK-BOT.md](docs/GROK-BOT.md).
 
 The committed `mcp.json` is URL-only so marketplace OAuth stays free of an empty `Authorization` header. Grok Bot connects with OAuth. The Cursor manifest has no API-key setting.
 
 Inside Grok Build: `/marketplace` → install `arcasyaai`, or connect the hosted URL. Grok discovers MCP from `mcp.json` via `.grok-plugin/plugin.json`. Connectors are account-wide. Team allow and block is Dashboard → Plugins.
+
+In Grok Bot: **Connect apps** → find **Arcas Bot** → **Add** → complete OAuth. Then type `@` to attach it. Team admins control availability from the Cursor dashboard Plugins & MCPs page; Grok Bot inherits that policy.
 
 On grok.com, add a custom connector at [grok.com/connectors](https://grok.com/connectors) with the hosted URL. Grok runs OAuth. Pick the workspace on the consent screen.
 
@@ -71,6 +73,16 @@ For clients that cannot complete OAuth. Cursor and Grok Bot connect with OAuth. 
   }
 }
 ```
+
+## Try it
+
+After connecting, ask:
+
+1. "Give me an overview of my Intelligence Matrix."
+2. "Search my matrix for <topic>, open the top node, and show what it links to."
+3. "List my agents" and "Show pending approvals."
+
+Every call stays inside the org you connected.
 
 ## Authentication
 
@@ -184,4 +196,4 @@ Terms: [arcasya.ai/terms](https://www.arcasya.ai/terms)
 
 ## License
 
-MIT. Copyright (c) 2026 Arcasya AI.
+MIT. Copyright (c) 2026 ArcasyaAI.

@@ -1,9 +1,9 @@
 {
   "name": "arcasyaai",
-  "version": "1.2.0",
-  "description": "Connect Grok to ArcasyaAI. Run agents, search memory, research a question, and read your workspace from the hosted MCP server.",
+  "version": "1.2.1",
+  "description": "Connect Grok to Arcas Bot by ArcasyaAI. Explore your Intelligence Matrix, run agents, search memory, research a question, and act on approvals — scoped to your org.",
   "author": {
-    "name": "Arcasya AI",
+    "name": "ArcasyaAI",
     "email": "info@arcasya.ai"
   },
   "homepage": "https://arcasya.ai",
@@ -12,12 +12,15 @@
   "keywords": [
     "arcasya",
     "arcasyaai",
+    "arcas-bot",
     "mcp",
     "agents",
     "memory",
     "research",
     "social",
-    "grok"
+    "grok",
+    "intelligence-matrix",
+    "approvals"
   ],
   "logo": "assets/logo-plate.png",
   "mcpServers": "./mcp.json"

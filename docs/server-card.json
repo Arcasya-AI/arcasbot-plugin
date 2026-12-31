@@ -1,7 +1,7 @@
 {
-  "name": "ArcasyaAI",
-  "title": "ArcasyaAI MCP",
-  "description": "Connect Cursor, Grok, Claude, and ChatGPT to ArcasyaAI. Run agents, search memory, research a question, and read your workspace. Documentation snapshot only; the live server card is published on secure.arcasya.ai.",
+  "name": "arcasyaai",
+  "title": "Arcas Bot",
+  "description": "Connect Cursor, Grok, Claude, and ChatGPT to Arcas Bot by ArcasyaAI. Explore your Intelligence Matrix, run agents, search memory, research a question, and act on approvals — scoped to your org.",
   "websiteUrl": "https://arcasya.ai",
   "repository": "https://github.com/Arcasya-AI/arcasyaai-plugin",
   "logo": "https://www.arcasya.ai/arcasya-icon.svg",

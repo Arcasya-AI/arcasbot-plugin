@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1 — 2026-12-31
+
+- Storefront product name is **Arcas Bot**; parent company remains **ArcasyaAI**.
+- Listing copy leads with Intelligence Matrix, hosted agents and runs, memory, research, and approvals.
+- Keywords add `intelligence-matrix`, `approvals`, and `arcas-bot` while keeping research and social.
+- Grok Bot install notes cover **Connect apps** → Arcas Bot → Add, plus a short **Try it** prompt list.
+
 ## 1.2.0 — 2026-12-08
 
 Listing package for the unified Grok marketplace submission (Grok Bot, Cursor, and Grok).

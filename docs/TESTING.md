@@ -12,7 +12,7 @@ https://secure.arcasya.ai/api/mcp/mcp
 
 Cursor or Grok:
 
-1. Install **ArcasyaAI** from the marketplace listing, or copy this repo to `~/.cursor/plugins/local/arcasyaai` and reload.
+1. Install **Arcas Bot** from the marketplace listing, or copy this repo to `~/.cursor/plugins/local/arcasyaai` and reload.
 2. Confirm the connector appears. The Cursor server name is `plugin-arcasyaai-arcasyaai`.
 3. Confirm `mcp.json` points at the hosted URL and has no `Authorization` header.
 
@@ -47,4 +47,4 @@ Optional fifth read: `get_agent` with an id from step 1, or `social_list_brands`
 
 ## 5. Stop here
 
-Do not approve a hold, publish a post, send a message, or delete an agent during review. A person approves in Launchpad.
+Do not approve a hold, publish a post, send a message, or delete an agent during review. A person approves in Arcas Bot.
