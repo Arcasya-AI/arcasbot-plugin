@@ -1,10 +1,10 @@
 {
   "name": "arcasyaai",
-  "displayName": "ArcasyaAI",
-  "version": "1.0.2",
-  "description": "Connect your ArcasyaAI workspace: Intelligence Matrix, hosted agents and runs, long-term memory, and approvals over OAuth, scoped to your own org. Listing wrapper for the hosted MCP; not product source.",
+  "displayName": "Arcas Bot",
+  "version": "1.2.1",
+  "description": "Connect Cursor and Grok to Arcas Bot by ArcasyaAI. Explore your Intelligence Matrix, run agents, search memory, research a question, and act on approvals — scoped to your org.",
   "author": {
-    "name": "Arcasya AI",
+    "name": "ArcasyaAI",
     "email": "info@arcasya.ai"
   },
   "homepage": "https://arcasya.ai",
@@ -13,14 +13,17 @@
   "keywords": [
     "arcasya",
     "arcasyaai",
+    "arcas-bot",
     "mcp",
     "agents",
     "memory",
+    "research",
+    "social",
     "grok",
     "intelligence-matrix",
     "approvals",
     "oauth"
   ],
-  "logo": "assets/logo.svg",
+  "logo": "assets/logo-plate.png",
   "mcpServers": "mcp.json"
 }
