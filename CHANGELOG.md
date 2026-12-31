@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.2 — 2026-12-31
+
+- Repository renamed to [Arcasya-AI/arcasbot-plugin](https://github.com/Arcasya-AI/arcasbot-plugin). Manifest `name` (`arcasyaai`), MCP server key, skill ids, and hosted MCP/OAuth URLs are unchanged so existing installs keep working.
+- README refreshed for Arcas Bot product branding ([arcas.bot](https://arcas.bot), [app.arcas.bot](https://app.arcas.bot)); company and privacy stay on arcasya.ai.
+- Listing copy says **review approvals** (OAuth clients can read and reject; a person approves in Arcas Bot).
+- Local load path documented as `~/.cursor/plugins/local/arcasbot-plugin`.
+- `run-launchpad` skill description restores read-only CRM wording.
+
 ## 1.2.1 — 2026-12-31
 
 - Storefront product name is **Arcas Bot**; parent company remains **ArcasyaAI**.

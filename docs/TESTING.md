@@ -12,7 +12,7 @@ https://secure.arcasya.ai/api/mcp/mcp
 
 Cursor or Grok:
 
-1. Install **Arcas Bot** from the marketplace listing, or copy this repo to `~/.cursor/plugins/local/arcasyaai` and reload.
+1. Install **Arcas Bot** from the marketplace listing, or copy this repo to `~/.cursor/plugins/local/arcasbot-plugin` and reload.
 2. Confirm the connector appears. The Cursor server name is `plugin-arcasyaai-arcasyaai`.
 3. Confirm `mcp.json` points at the hosted URL and has no `Authorization` header.
 
