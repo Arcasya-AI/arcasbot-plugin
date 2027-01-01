@@ -1,18 +1,18 @@
 # Cursor
 
-Dated 2026-12-08.
+Dated 2027-01-01.
 
 ## Local load
 
-Copy this repo to `~/.cursor/plugins/local/arcasbot-plugin` and reload Cursor. The server name Cursor shows is `plugin-arcasyaai-arcasyaai`.
+Copy this repo to `~/.cursor/plugins/local/arcasbot-plugin` and reload Cursor. The server name Cursor shows is `plugin-arcas-bot-arcas-bot`.
 
 ## Deeplink
 
 ```text
-cursor://anysphere.cursor-deeplink/mcp/install?name=arcasyaai&config=BASE64
+cursor://anysphere.cursor-deeplink/mcp/install?name=arcas-bot&config=BASE64
 ```
 
-`BASE64` is the standard base64 of `{"url":"https://secure.arcasya.ai/api/mcp/mcp"}`. Settings → MCP builds that link for the current host. The marketplace plugin URL stays `https://secure.arcasya.ai/api/mcp/mcp`.
+`BASE64` is the standard base64 of `{"url":"https://app.arcas.bot/api/mcp/mcp"}`. Settings → MCP builds that link for the current host. The marketplace plugin URL stays `https://app.arcas.bot/api/mcp/mcp`.
 
 No `Authorization` header. Cursor runs OAuth.
 

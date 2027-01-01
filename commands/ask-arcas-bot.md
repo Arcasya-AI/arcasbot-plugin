@@ -1,5 +1,5 @@
 ---
-name: ask-arcasya
+name: ask-arcas-bot
 description: Ask Arcas Bot one question through the chat MCP tool.
 ---
 

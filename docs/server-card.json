@@ -1,5 +1,5 @@
 {
-  "name": "arcasyaai",
+  "name": "arcas-bot",
   "title": "Arcas Bot",
   "description": "Connect Cursor, Grok, Claude, and ChatGPT to Arcas Bot by ArcasyaAI. Explore your Intelligence Matrix, run agents, search memory, research a question, and review approvals — scoped to your org.",
   "websiteUrl": "https://arcas.bot",
@@ -8,25 +8,26 @@
   "listingLogo": "assets/logo-plate.png",
   "remote": {
     "type": "streamable-http",
-    "url": "https://secure.arcasya.ai/api/mcp/mcp"
+    "url": "https://app.arcas.bot/api/mcp/mcp"
   },
   "auth": {
     "oauth": {
-      "authorizationServer": "https://secure.arcasya.ai/.well-known/oauth-authorization-server",
-      "protectedResource": "https://secure.arcasya.ai/.well-known/oauth-protected-resource/api/mcp/mcp"
+      "authorizationServer": "https://app.arcas.bot/.well-known/oauth-authorization-server",
+      "protectedResource": "https://app.arcas.bot/.well-known/oauth-protected-resource"
     },
     "bearer": {
       "advanced": true,
       "header": "Authorization",
       "scheme": "Bearer",
       "variable": "ARCASYA_API_KEY",
-      "mintUrl": "https://secure.arcasya.ai/launchpad?settings=mcp",
+      "mintUrl": "https://app.arcas.bot/launchpad?settings=mcp",
       "note": "Advanced, for clients that cannot complete OAuth. Grok Bot and the Cursor marketplace listing are OAuth only. This is not a Cursor plugin setting. See docs/mcp.api-key.example.json."
     }
   },
   "publicDefaultScopes": [
     "agents:read",
     "agents:run",
+    "agents:self",
     "agents:write",
     "runs:read",
     "research:read",
@@ -125,5 +126,5 @@
     ],
     "note": "Optional cards. Tools still return text and structured content when the host does not render ui://."
   },
-  "note": "Documentation snapshot dated 2026-12-31. Public discovery lists the 14 default scopes in publicDefaultScopes. social:write is in that grant, so Social Toolkit posting and media upload are available to every connected user. A new public client that omits scope receives those scopes. OAuth clients can read and reject approvals but cannot approve them. If the live metadata and this snapshot disagree, the hosted files win."
+  "note": "Documentation snapshot dated 2027-01-01. Public discovery lists the 15 default scopes in publicDefaultScopes. social:write is in that grant, so Social Toolkit posting and media upload are available to every connected user. A new public client that omits scope receives those scopes. OAuth clients can read and reject approvals but cannot approve them. If the live metadata and this snapshot disagree, the hosted files win."
 }

@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "arcasyaai": {
+    "arcas-bot": {
       "type": "streamable-http",
-      "url": "https://secure.arcasya.ai/api/mcp/mcp"
+      "url": "https://app.arcas.bot/api/mcp/mcp"
     }
   }
 }

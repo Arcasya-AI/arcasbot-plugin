@@ -1,11 +1,11 @@
 # Reviewer testing
 
-Dated 2026-12-08. For the person reviewing the marketplace submission. This repository does not contain credentials, API keys, or OAuth client secrets. Test access is provided on the submission form.
+Dated 2027-01-01. For the person reviewing the marketplace submission. This repository does not contain credentials, API keys, or OAuth client secrets. Test access is provided on the submission form.
 
 Hosted server:
 
 ```text
-https://secure.arcasya.ai/api/mcp/mcp
+https://app.arcas.bot/api/mcp/mcp
 ```
 
 ## 1. Install
@@ -13,15 +13,15 @@ https://secure.arcasya.ai/api/mcp/mcp
 Cursor or Grok:
 
 1. Install **Arcas Bot** from the marketplace listing, or copy this repo to `~/.cursor/plugins/local/arcasbot-plugin` and reload.
-2. Confirm the connector appears. The Cursor server name is `plugin-arcasyaai-arcasyaai`.
-3. Confirm `mcp.json` points at the hosted URL and has no `Authorization` header.
+2. Confirm the connector appears. The Cursor server name is `plugin-arcas-bot-arcas-bot`.
+3. Confirm `mcp.json` / `.mcp.json` points at the hosted URL and has no `Authorization` header.
 
 Any other MCP client: add the URL above as a remote Streamable HTTP server.
 
 ## 2. Connect with OAuth
 
 1. Start the connect flow from the host's OAuth card.
-2. Sign in on `https://secure.arcasya.ai` with the test account from the submission form.
+2. Sign in on `https://app.arcas.bot` with the test account from the submission form.
 3. Approve the consent screen. Leave `scope` empty so the client receives the default public grant.
 4. Return to the host. The connector should show as connected. No key is pasted into the plugin.
 

@@ -1,7 +1,7 @@
 {
-  "name": "arcasyaai",
+  "name": "arcas-bot",
   "displayName": "Arcas Bot",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "description": "Connect Cursor and Grok to Arcas Bot by ArcasyaAI. Explore your Intelligence Matrix, run agents, search memory, research a question, and review approvals — scoped to your org.",
   "author": {
     "name": "ArcasyaAI",
@@ -11,18 +11,11 @@
   "repository": "https://github.com/Arcasya-AI/arcasbot-plugin",
   "license": "MIT",
   "keywords": [
-    "arcasya",
-    "arcasyaai",
+    "arcas bot",
     "arcas-bot",
-    "mcp",
-    "agents",
-    "memory",
-    "research",
-    "social",
-    "grok",
-    "intelligence-matrix",
-    "approvals",
-    "oauth"
+    "arcasyaai",
+    "arcasya",
+    "intelligence matrix"
   ],
   "logo": "assets/logo-plate.png",
   "mcpServers": "mcp.json"

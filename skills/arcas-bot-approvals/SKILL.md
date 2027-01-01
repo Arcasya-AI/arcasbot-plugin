@@ -1,6 +1,6 @@
 ---
-name: launchpad-approvals
-description: Read Arcas Bot approval holds when the user asks what is waiting. A person approves in Arcas Bot.
+name: arcas-bot-approvals
+description: Review Arcas Bot approval holds when the user asks what is waiting. OAuth clients can reject a hold; a person approves in Arcas Bot.
 ---
 
 # Arcas Bot approvals

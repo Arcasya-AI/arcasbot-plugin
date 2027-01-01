@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "arcasyaai": {
-      "url": "https://secure.arcasya.ai/api/mcp/mcp",
+    "arcas-bot": {
+      "url": "https://app.arcas.bot/api/mcp/mcp",
       "headers": {
         "Authorization": "Bearer ${ARCASYA_API_KEY}"
       }
