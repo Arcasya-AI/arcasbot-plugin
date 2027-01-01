@@ -32,9 +32,11 @@ Credentials:
 1. **OAuth 2.1 with PKCE** (preferred) — sign in to the user's Arcas Bot workspace at `https://app.arcas.bot`. No secrets belong in this repo.
 2. **Optional API key (Bearer)** — for clients that cannot complete OAuth. Create a key in [Settings → MCP](https://app.arcas.bot/launchpad?settings=mcp) and send it as `Authorization: Bearer <key>`. See [`docs/mcp.api-key.example.json`](docs/mcp.api-key.example.json).
 
+Where credentials live: OAuth tokens are held by the client in its own connector store, and an API key belongs in the client's secret store or environment (for example `ARCASYA_API_KEY`). The plugin itself stores nothing.
+
 Default public scopes (when a new OAuth client omits `scope`):
 
-`agents:read`, `agents:run`, `agents:write`, `runs:read`, `research:read`, `research:run`, `chat`, `memory:read`, `memory:write`, `matrix:read`, `matrix:write`, `social:read`, `social:write`, `crm:read`.
+`agents:read`, `agents:run`, `agents:self`, `agents:write`, `runs:read`, `research:read`, `research:run`, `chat`, `memory:read`, `memory:write`, `matrix:read`, `matrix:write`, `social:read`, `social:write`, `crm:read`.
 
 If this page and the live server disagree, the server wins. Dated list: [docs/SCOPES.md](docs/SCOPES.md).
 
@@ -131,7 +133,7 @@ Clients that support MCP OAuth show a connect card. No secrets belong in this re
 
 ### Scopes and tools
 
-A new public OAuth client that omits `scope` receives the 14 default public scopes below. Public discovery lists those scopes. If this page and the live server disagree, the server wins. The dated list is [docs/SCOPES.md](docs/SCOPES.md).
+A new public OAuth client that omits `scope` receives the 15 default public scopes below. Public discovery lists those scopes. If this page and the live server disagree, the server wins. The dated list is [docs/SCOPES.md](docs/SCOPES.md).
 
 Default public scopes:
 
@@ -139,6 +141,7 @@ Default public scopes:
 | --- | --- |
 | `agents:read` | List agents and read their configuration |
 | `agents:run` | Dispatch an agent |
+| `agents:self` | Register and report agents under the connected person; approvals stay human |
 | `agents:write` | Create and edit agents, bind skills, install, and terminate |
 | `runs:read` | Poll run status |
 | `research:read` | Read research runs and sources |

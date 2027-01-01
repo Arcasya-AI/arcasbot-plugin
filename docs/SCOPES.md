@@ -1,6 +1,6 @@
 # Scopes
 
-Dated 2026-12-08. This is the default public grant for a new OAuth client that omits `scope`. Public discovery lists these 14 scopes. If this file and the live server disagree, the server wins.
+Dated 2027-01-01. This is the default public grant for a new OAuth client that omits `scope`. Public discovery lists these 15 scopes. If this file and the live server disagree, the server wins.
 
 Live metadata:
 
@@ -11,6 +11,7 @@ Live metadata:
 
 - `agents:read`
 - `agents:run`
+- `agents:self`
 - `agents:write`
 - `runs:read`
 - `research:read`

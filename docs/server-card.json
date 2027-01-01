@@ -27,6 +27,7 @@
   "publicDefaultScopes": [
     "agents:read",
     "agents:run",
+    "agents:self",
     "agents:write",
     "runs:read",
     "research:read",
@@ -125,5 +126,5 @@
     ],
     "note": "Optional cards. Tools still return text and structured content when the host does not render ui://."
   },
-  "note": "Documentation snapshot dated 2027-01-01. Public discovery lists the 14 default scopes in publicDefaultScopes. social:write is in that grant, so Social Toolkit posting and media upload are available to every connected user. A new public client that omits scope receives those scopes. OAuth clients can read and reject approvals but cannot approve them. If the live metadata and this snapshot disagree, the hosted files win."
+  "note": "Documentation snapshot dated 2027-01-01. Public discovery lists the 15 default scopes in publicDefaultScopes. social:write is in that grant, so Social Toolkit posting and media upload are available to every connected user. A new public client that omits scope receives those scopes. OAuth clients can read and reject approvals but cannot approve them. If the live metadata and this snapshot disagree, the hosted files win."
 }
