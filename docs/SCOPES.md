@@ -4,8 +4,8 @@ Dated 2026-12-08. This is the default public grant for a new OAuth client that o
 
 Live metadata:
 
-- https://secure.arcasya.ai/.well-known/oauth-authorization-server
-- https://secure.arcasya.ai/.well-known/oauth-protected-resource/api/mcp/mcp
+- https://app.arcas.bot/.well-known/oauth-authorization-server
+- https://app.arcas.bot/.well-known/oauth-protected-resource
 
 ## Default public grant
 

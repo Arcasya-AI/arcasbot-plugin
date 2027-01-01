@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "arcasyaai",
-  "version": "1.2.2",
+  "name": "arcas-bot",
+  "version": "2.0.0",
   "description": "Connect Cursor, Grok, Claude, and ChatGPT to Arcas Bot by ArcasyaAI. Explore your Intelligence Matrix, run agents, search memory, research a question, and review approvals — scoped to your org.",
   "author": {
     "name": "ArcasyaAI",
@@ -12,17 +12,10 @@
   "repository": "https://github.com/Arcasya-AI/arcasbot-plugin",
   "license": "MIT",
   "keywords": [
-    "arcasya",
-    "arcasyaai",
+    "arcas bot",
     "arcas-bot",
-    "mcp",
-    "agents",
-    "memory",
-    "research",
-    "social",
-    "grok",
-    "intelligence-matrix",
-    "approvals",
-    "oauth"
+    "arcasyaai",
+    "arcasya",
+    "intelligence matrix"
   ]
 }

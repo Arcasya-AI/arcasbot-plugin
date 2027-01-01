@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.0 — 2027-01-01
+
+Breaking release for the xAI plugin marketplace listing.
+
+- Hosted MCP and OAuth move to `https://app.arcas.bot` (MCP: `https://app.arcas.bot/api/mcp/mcp`). Existing installs must reinstall and sign in again at `https://app.arcas.bot`.
+- Plugin `name` and MCP server key rename from `arcasyaai` to `arcas-bot`.
+- Skills rename: `run-launchpad` → `arcas-bot`, `launchpad-approvals` → `arcas-bot-approvals`. Command `ask-arcasya` → `ask-arcas-bot`.
+- Keywords are brand-scoped only (`arcas bot`, `arcas-bot`, `arcasyaai`, `arcasya`, `intelligence matrix`).
+- README adds **Network endpoints and credentials** (no local code/hooks/scripts; OAuth PKCE or optional Bearer API key from Settings → MCP).
+- Root `.mcp.json` added so marketplace index generation discovers the hosted MCP server.
+- Approvals skill wording: review and reject via OAuth; a person approves. CRM remains read-only.
+
 ## 1.2.2 — 2026-12-31
 
 - Repository renamed to [Arcasya-AI/arcasbot-plugin](https://github.com/Arcasya-AI/arcasbot-plugin). Manifest `name` (`arcasyaai`), MCP server key, skill ids, and hosted MCP/OAuth URLs are unchanged so existing installs keep working.
@@ -32,7 +44,7 @@ Listing package for the unified Grok marketplace submission (Grok Bot, Cursor, a
 ## 1.1.0
 
 - Public scope snapshot for agents, runs, chat, memory, matrix, read-only CRM, and read-only social.
-- Launchpad skills for handing off work and reading approval holds.
+- Skills for handing off work and reading approval holds.
 
 ## 1.0.1
 

@@ -1,6 +1,6 @@
 # Cloud Agents
 
-Dated 2026-12-08.
+Dated 2027-01-01.
 
 `mcp.json` uses `type: streamable-http` because that is the Agent Plugins transport. The Cloud Agents API uses `type: http` for the same URL. Do not put `http` in `mcp.json`.
 
@@ -12,9 +12,9 @@ POST https://api.cursor.com/v1/agents
 {
   "mcpServers": [
     {
-      "name": "arcasyaai",
+      "name": "arcas-bot",
       "type": "http",
-      "url": "https://secure.arcasya.ai/api/mcp/mcp"
+      "url": "https://app.arcas.bot/api/mcp/mcp"
     }
   ]
 }

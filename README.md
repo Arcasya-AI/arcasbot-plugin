@@ -3,14 +3,50 @@
 Connect Cursor, Grok, Claude, and ChatGPT to **Arcas Bot** by ArcasyaAI. One hosted MCP server opens your Intelligence Matrix, runs agents, keeps long-term memory, researches a question, and lets you review approvals in the workspace you connect.
 
 ```text
-https://secure.arcasya.ai/api/mcp/mcp
+https://app.arcas.bot/api/mcp/mcp
 ```
 
 Product: [arcas.bot](https://arcas.bot) · App: [app.arcas.bot](https://app.arcas.bot) · Company & privacy: [arcasya.ai](https://arcasya.ai)
 
-This repository is the installable connector: plugin manifests, skills, and `mcp.json` for that hosted server. There is no local MCP process to run. Do not commit API keys, OAuth client secrets, or customer data.
+This repository is the installable connector: plugin manifests, skills, and MCP config for that hosted server. There is no local MCP process to run. Do not commit API keys, OAuth client secrets, or customer data.
+
+License: MIT. Repository: [github.com/Arcasya-AI/arcasbot-plugin](https://github.com/Arcasya-AI/arcasbot-plugin).
+
+## Network endpoints and credentials
+
+This plugin ships no local code, hooks, or scripts. It calls only `https://app.arcas.bot` — the hosted MCP server and OAuth issuer.
+
+| Endpoint | URL |
+| --- | --- |
+| MCP (Streamable HTTP) | `https://app.arcas.bot/api/mcp/mcp` |
+| OAuth issuer | `https://app.arcas.bot` |
+| Authorize | `https://app.arcas.bot/oauth/authorize` |
+| Token | `https://app.arcas.bot/oauth/token` |
+| Dynamic client registration | `https://app.arcas.bot/oauth/register` |
+| Device authorization | `https://app.arcas.bot/oauth/device` |
+| Protected resource metadata | `https://app.arcas.bot/.well-known/oauth-protected-resource` |
+| Authorization server metadata | `https://app.arcas.bot/.well-known/oauth-authorization-server` |
+
+Credentials:
+
+1. **OAuth 2.1 with PKCE** (preferred) — sign in to the user's Arcas Bot workspace at `https://app.arcas.bot`. No secrets belong in this repo.
+2. **Optional API key (Bearer)** — for clients that cannot complete OAuth. Create a key in [Settings → MCP](https://app.arcas.bot/launchpad?settings=mcp) and send it as `Authorization: Bearer <key>`. See [`docs/mcp.api-key.example.json`](docs/mcp.api-key.example.json).
+
+Default public scopes (when a new OAuth client omits `scope`):
+
+`agents:read`, `agents:run`, `agents:write`, `runs:read`, `research:read`, `research:run`, `chat`, `memory:read`, `memory:write`, `matrix:read`, `matrix:write`, `social:read`, `social:write`, `crm:read`.
+
+If this page and the live server disagree, the server wins. Dated list: [docs/SCOPES.md](docs/SCOPES.md).
 
 ## Install
+
+### Grok Build
+
+1. Open `/marketplace` in Grok Build and install **arcas-bot**, or connect the hosted URL above.
+2. Complete OAuth at `https://app.arcas.bot` when prompted.
+3. Type `@` to attach the connector and `/` to run a skill (`arcas-bot`, `arcas-bot-approvals`, or `ask-arcas-bot`).
+
+Grok discovers MCP from `.mcp.json` (also declared from `.grok-plugin/plugin.json`). Connectors are account-wide. Team allow and block is Dashboard → Plugins.
 
 ### Cursor and Grok
 
@@ -18,13 +54,11 @@ Submit this repository at the [unified plugin submission page](https://grok.com/
 
 1. Install **Arcas Bot** from the marketplace, or load this repo locally from `~/.cursor/plugins/local/arcasbot-plugin` ([Cursor plugin docs](https://cursor.com/docs/plugins.md#test-plugins-locally)).
 2. Connect with the **OAuth card** when the host prompts.
-3. Type `@` to attach the connector and `/` to run a skill. The skill that hands work to Arcas Bot is `run-launchpad`.
+3. Type `@` to attach the connector and `/` to run a skill. The skill that hands work to Arcas Bot is `arcas-bot`.
 
 Local load and the install deeplink: [docs/CURSOR.md](docs/CURSOR.md). Grok notes: [docs/GROK-BOT.md](docs/GROK-BOT.md).
 
-The committed `mcp.json` is URL-only so marketplace OAuth stays free of an empty `Authorization` header. Grok Bot connects with OAuth. The Cursor manifest has no API-key setting.
-
-Inside Grok Build: `/marketplace` → install `arcasyaai`, or connect the hosted URL. Grok discovers MCP from `mcp.json` via `.grok-plugin/plugin.json`. Connectors are account-wide. Team allow and block is Dashboard → Plugins.
+The committed `mcp.json` / `.mcp.json` is URL-only so marketplace OAuth stays free of an empty `Authorization` header. Grok Bot connects with OAuth. The Cursor manifest has no API-key setting.
 
 In Grok Bot: **Connect apps** → find **Arcas Bot** → **Add** → complete OAuth. Then type `@` to attach it. Team admins control availability from the Cursor dashboard Plugins & MCPs page; Grok Bot inherits that policy.
 
@@ -33,12 +67,12 @@ On grok.com, add a custom connector at [grok.com/connectors](https://grok.com/co
 ### Claude
 
 - Directory (Team/Enterprise): [Claude Connectors Directory submission](https://claude.ai/admin-settings/directory/submissions/new). Guidelines: [claude.com/docs/connectors/building/submission](https://claude.com/docs/connectors/building/submission).
-- Manual: add a custom connector with URL `https://secure.arcasya.ai/api/mcp/mcp` and complete OAuth.
+- Manual: add a custom connector with URL `https://app.arcas.bot/api/mcp/mcp` and complete OAuth.
 
 ### ChatGPT
 
 - Submit the hosted MCP URL through the [OpenAI plugin submission portal](https://developers.openai.com/plugins/deploy/submission) (Apps dashboard: [platform.openai.com/apps-manage](https://platform.openai.com/apps-manage/)).
-- Auth is OAuth 2.1 (PKCE) on `https://secure.arcasya.ai`.
+- Auth is OAuth 2.1 (PKCE) on `https://app.arcas.bot`.
 - When a host cannot speak MCP, ChatGPT can use the in-app Actions schema as a fallback. Actions covers chat and memory.
 
 Cloud Agents attach the same URL with `type: http` (the Agent Plugins file uses `streamable-http`). See [docs/CLOUD-AGENTS.md](docs/CLOUD-AGENTS.md).
@@ -50,8 +84,8 @@ OAuth (preferred):
 ```json
 {
   "mcpServers": {
-    "arcasyaai": {
-      "url": "https://secure.arcasya.ai/api/mcp/mcp"
+    "arcas-bot": {
+      "url": "https://app.arcas.bot/api/mcp/mcp"
     }
   }
 }
@@ -64,8 +98,8 @@ For clients that cannot complete OAuth. Cursor and Grok Bot connect with OAuth. 
 ```json
 {
   "mcpServers": {
-    "arcasyaai": {
-      "url": "https://secure.arcasya.ai/api/mcp/mcp",
+    "arcas-bot": {
+      "url": "https://app.arcas.bot/api/mcp/mcp",
       "headers": {
         "Authorization": "Bearer ${ARCASYA_API_KEY}"
       }
@@ -90,8 +124,8 @@ Every call stays inside the org you connected. OAuth clients can read and reject
 
 The hosted MCP advertises OAuth:
 
-- Authorization server: https://secure.arcasya.ai/.well-known/oauth-authorization-server
-- Protected resource: https://secure.arcasya.ai/.well-known/oauth-protected-resource/api/mcp/mcp
+- Authorization server: https://app.arcas.bot/.well-known/oauth-authorization-server
+- Protected resource: https://app.arcas.bot/.well-known/oauth-protected-resource
 
 Clients that support MCP OAuth show a connect card. No secrets belong in this repo.
 
@@ -151,7 +185,7 @@ Media and video upload: `social_media_upload_init`, `social_media_upload_complet
 
 Optional Bearer auth for clients without OAuth. Cursor and Grok Bot connect with OAuth and do not use this setting.
 
-1. Sign in and open [Settings → MCP](https://secure.arcasya.ai/launchpad?settings=mcp). A key created there defaults to the public scopes above.
+1. Sign in and open [Settings → MCP](https://app.arcas.bot/launchpad?settings=mcp). A key created there defaults to the public scopes above.
 2. Grant only the scopes you need.
 3. Store the key in the client’s secret store. Never commit it.
 
@@ -164,29 +198,30 @@ arcasbot-plugin/
 ├── .cursor-plugin/plugin.json   # Cursor plugin (logo, marketplace fields). OAuth only.
 ├── .grok-plugin/plugin.json     # Grok catalog helper
 ├── plugin.json                  # Agent Plugins portable manifest
-├── mcp.json                     # Hosted Streamable HTTP MCP (OAuth / URL-only)
+├── .mcp.json                    # Marketplace / Grok MCP discovery (URL-only)
+├── mcp.json                     # Same hosted MCP for Agent Plugins / Cursor
 ├── assets/logo-plate.png        # Square listing logo (512×512, solid plate)
 ├── assets/logo-plate.svg        # Same plate as SVG
 ├── assets/logo.svg              # Transparent mark
 ├── assets/wordmark.svg          # Wordmark
-├── skills/run-launchpad/SKILL.md
-├── skills/launchpad-approvals/SKILL.md
+├── skills/arcas-bot/SKILL.md
+├── skills/arcas-bot-approvals/SKILL.md
 ├── rules/arcasya-layer.mdc
-├── commands/ask-arcasya.md
+├── commands/ask-arcas-bot.md
 ├── docs/                        # Grok Bot, Cursor, Cloud Agents, scopes, testing
 ├── CHANGELOG.md
 ├── LICENSE                      # MIT
 └── README.md
 ```
 
-`mcp.json` is URL-only on purpose: Agent Plugins forbids secrets in headers, and an empty `Bearer ${ARCASYA_API_KEY}` header would break marketplace OAuth. The Cursor manifest has no `ARCASYA_API_KEY` setting.
+`mcp.json` and `.mcp.json` are URL-only on purpose: Agent Plugins forbids secrets in headers, and an empty `Bearer ${ARCASYA_API_KEY}` header would break marketplace OAuth. The Cursor manifest has no `ARCASYA_API_KEY` setting.
 
 ## Submission
 
-Submit this public repository at [grok.com/marketplace/submit-a-plugin](https://grok.com/marketplace/submit-a-plugin). One submission covers Grok Bot, Cursor, and Grok. Publisher terms: [cursor.com/marketplace-publisher-terms](https://cursor.com/marketplace-publisher-terms).
+Submit this public repository at [grok.com/marketplace/submit-a-plugin](https://grok.com/marketplace/submit-a-plugin). One submission covers Grok Bot, Cursor, and Grok. For the xAI plugin marketplace catalog, pin a commit from this repo (see [xai-org/plugin-marketplace](https://github.com/xai-org/plugin-marketplace)). Publisher terms: [cursor.com/marketplace-publisher-terms](https://cursor.com/marketplace-publisher-terms).
 
-- Cursor and Grok: package notes in [docs/CURSOR.md](docs/CURSOR.md) and [docs/GROK-BOT.md](docs/GROK-BOT.md). Valid `.cursor-plugin/plugin.json`, committed `assets/logo-plate.png`, public repo, no secrets.
-- Claude directory: [claude.ai/admin-settings/directory/submissions/new](https://claude.ai/admin-settings/directory/submissions/new). MCP URL `https://secure.arcasya.ai/api/mcp/mcp`.
+- Cursor and Grok: package notes in [docs/CURSOR.md](docs/CURSOR.md) and [docs/GROK-BOT.md](docs/GROK-BOT.md). Valid `.cursor-plugin/plugin.json` / `.grok-plugin/plugin.json`, committed `assets/logo-plate.png`, public repo, no secrets.
+- Claude directory: [claude.ai/admin-settings/directory/submissions/new](https://claude.ai/admin-settings/directory/submissions/new). MCP URL `https://app.arcas.bot/api/mcp/mcp`.
 - OpenAI / ChatGPT: [developers.openai.com/plugins/deploy/submission](https://developers.openai.com/plugins/deploy/submission). Universal MCP URL, OAuth, privacy policy, logo.
 
 A reviewer testing guide is [docs/TESTING.md](docs/TESTING.md). Test access is provided on the submission form. This repository does not contain credentials.
